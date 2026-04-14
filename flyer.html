@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informational Flyer – Tracheostomy Education Series</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .flyer-wrap {
+      flex: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 56px;
+      width: 100%;
+    }
+
+    .flyer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .flyer-btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-flyer {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .btn-flyer-print {
+      background: var(--surface);
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+
+    .btn-flyer-print:hover {
+      background: #333;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-flyer-download {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .btn-flyer-download:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 4px 14px rgba(173,18,42,0.4);
+    }
+
+    .btn-flyer:active {
+      transform: scale(0.97);
+    }
+
+    .btn-icon {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .pdf-container {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-hover);
+      background: #1a1a1a;
+    }
+
+    .pdf-container iframe {
+      display: block;
+      width: 100%;
+      height: 80vh;
+      min-height: 600px;
+      border: none;
+    }
+
+    .pdf-fallback {
+      display: none;
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .pdf-fallback a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .flyer-wrap {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .flyer-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .pdf-container iframe {
+        height: 70vh;
+        min-height: 480px;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .disclaimer,
+      .site-footer,
+      .flyer-actions,
+      .back-link {
+        display: none !important;
+      }
+      .flyer-wrap {
+        padding: 0;
+        max-width: 100%;
+      }
+      .pdf-container {
+        border: none;
+        box-shadow: none;
+      }
+      .pdf-container iframe {
+        height: 100vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <img src="assets/iexcel-logo.svg" alt="iEXCEL Logo" class="logo" onerror="this.style.display='none'" />
+      </div>
+      <div class="header-text">
+        <h1>Tracheostomy Education Series</h1>
+        <p class="header-subtitle">Patient &amp; Family Education Video Library</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- MEDICAL DISCLAIMER -->
+  <div class="disclaimer">
+    <div class="disclaimer-inner">
+      <strong>Medical Disclaimer:</strong> This video is for educational purposes only. Nothing in this video should be considered, or used as a substitute for, medical advice, diagnosis, or treatment. This video does not constitute the practice of any medical, nursing, or other professional health care advice, diagnosis, or treatment. No physician-patient relationship is created by viewing this video. This video does not represent or warrant that any particular service or product is safe, appropriate, or effective. The University of Nebraska is not responsible for any injury or damages to any person suffered due to use of information contained in this video. Viewers of this video should seek the advice of a physician or other qualified health care provider with any questions regarding personal health or medical conditions.
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="flyer-wrap">
+
+    <div class="flyer-actions">
+      <a href="index.html" class="back-link">Back to All Videos</a>
+      <div class="flyer-btn-group">
+        <button class="btn-flyer btn-flyer-print" onclick="printFlyer()">
+          <span class="btn-icon">&#128438;</span> Print Flyer
+        </button>
+        <a class="btn-flyer btn-flyer-download" href="assets/Trach QR Flyer.pdf" download="Trach QR Flyer.pdf">
+          <span class="btn-icon">&#8595;</span> Download Flyer
+        </a>
+      </div>
+    </div>
+
+    <div class="pdf-container">
+      <iframe
+        id="pdfFrame"
+        src="assets/Trach QR Flyer.pdf"
+        title="Tracheostomy Education Series – Informational Flyer with QR Codes"
+      ></iframe>
+      <div class="pdf-fallback" id="pdfFallback">
+        <p>Unable to display the PDF in this browser.<br />
+          <a href="assets/Trach QR Flyer.pdf" download="Trach QR Flyer.pdf">Click here to download the flyer</a> instead.
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; <span id="year"></span> Copyright 2026, Board of Regents of the University of Nebraska. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Show fallback message if the iframe fails to load the PDF
+    const frame = document.getElementById('pdfFrame');
+    frame.addEventListener('error', function () {
+      frame.style.display = 'none';
+      document.getElementById('pdfFallback').style.display = 'block';
+    });
+
+    function printFlyer() {
+      // Open the PDF in a new window and trigger print from there
+      const win = window.open('assets/Trach QR Flyer.pdf', '_blank');
+      if (win) {
+        win.addEventListener('load', function () {
+          win.focus();
+          win.print();
+        });
+      }
+    }
+  </script>
+</body>
+</html>

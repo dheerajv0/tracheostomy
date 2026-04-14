@@ -1,0 +1,357 @@
+/* ============================================================
+   TRACHEOSTOMY EDUCATION SERIES – STYLESHEET
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --header-bg:   #0d0d0d;
+  --accent:      #AD122A;
+  --accent-hover: #8a0e21;
+  --text:        #f0f0f0;
+  --text-muted:  #888888;
+  --bg:          #161616;
+  --card-bg:     #1f1f1f;
+  --surface:     #252525;
+  --white:       #ffffff;
+  --border:      #2e2e2e;
+  --disclaimer-bg:  #161010;
+  --disclaimer-border: #AD122A;
+  --radius:      8px;
+  --radius-lg:   14px;
+  --shadow:      0 1px 6px rgba(0,0,0,0.5);
+  --shadow-hover: 0 8px 28px rgba(0,0,0,0.65);
+  --transition:  0.18s ease;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+/* ---- HEADER ---- */
+.site-header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.header-text h1 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--white);
+}
+
+.header-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ---- DISCLAIMER ---- */
+.disclaimer {
+  background: var(--disclaimer-bg);
+  border-left: 3px solid var(--disclaimer-border);
+}
+
+.disclaimer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  font-size: 0.8rem;
+  color: #888;
+  line-height: 1.55;
+}
+
+/* ---- MAIN ---- */
+.main-content {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 56px;
+  width: 100%;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+  letter-spacing: 0.01em;
+}
+
+.section-intro {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+}
+
+/* ---- VIDEO GRID ---- */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.video-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+  overflow: hidden;
+}
+
+.video-card:hover,
+.video-card:focus {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+  border-color: #444;
+  outline: none;
+}
+
+.video-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.video-thumbnail {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+
+.video-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.video-card:hover .video-thumbnail img {
+  opacity: 0.75;
+  transform: scale(1.03);
+}
+
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  background: rgba(173, 18, 42, 0.88);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1.1rem;
+  padding-left: 3px;
+  pointer-events: none;
+  transition: background var(--transition), transform var(--transition);
+  backdrop-filter: blur(2px);
+}
+
+.video-card:hover .play-icon {
+  background: var(--accent);
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.video-info {
+  padding: 14px 16px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.video-info h3 {
+  font-size: 0.95rem;
+  color: var(--white);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.video-info p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ---- VIDEO PAGE ---- */
+.video-page-wrap {
+  flex: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 36px 24px 56px;
+  width: 100%;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 28px;
+  transition: color var(--transition);
+}
+
+.back-link:hover {
+  color: var(--white);
+}
+
+.back-link::before {
+  content: '←';
+  font-size: 1rem;
+}
+
+.video-page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+.video-page-desc {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.embed-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-hover);
+}
+
+.embed-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ---- FLYER CTA (index page) ---- */
+.flyer-cta {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-flyer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 28px;
+  background: var(--surface);
+  color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.btn-flyer-cta-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.btn-flyer-cta:hover,
+.btn-flyer-cta:focus {
+  background: #333;
+  border-color: #555;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+  outline: none;
+}
+
+.btn-flyer-cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-flyer-cta:active {
+  transform: scale(0.97);
+}
+
+/* ---- FOOTER ---- */
+.site-footer {
+  background: var(--header-bg);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 16px 24px;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.footer-note {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 600px) {
+  .header-text h1 {
+    font-size: 0.95rem;
+  }
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+  .main-content,
+  .video-page-wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
